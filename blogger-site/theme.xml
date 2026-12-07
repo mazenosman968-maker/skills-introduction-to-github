@@ -1,0 +1,485 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<!--
+  قالب "ربحي" لبلوجر — قالب عربي خفيف وسريع ومتوافق مع السيو وأدسنس.
+  مجاني بالكامل. الإصدار 1.0
+-->
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:version='2' dir='rtl' lang='ar' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta charset='UTF-8'/>
+  <meta content='width=device-width, initial-scale=1' name='viewport'/>
+  <b:include data='blog' name='all-head-content'/>
+
+  <!-- العنوان: اسم المقال | اسم المدونة (مهم للسيو) -->
+  <b:if cond='data:view.isHomepage'>
+    <title><data:blog.title/></title>
+  <b:else/>
+    <title><data:view.title.escaped/> | <data:blog.title/></title>
+  </b:if>
+
+  <!-- وصف الصفحة -->
+  <b:if cond='data:view.description'>
+    <meta expr:content='data:view.description.escaped' name='description'/>
+  </b:if>
+
+  <!-- Open Graph لمشاركة جميلة على فيسبوك وواتساب -->
+  <meta expr:content='data:view.isHomepage ? data:blog.title : data:view.title.escaped' property='og:title'/>
+  <meta expr:content='data:blog.url.canonical' property='og:url'/>
+  <meta expr:content='data:view.isSingleItem ? "article" : "website"' property='og:type'/>
+  <meta expr:content='data:blog.title' property='og:site_name'/>
+  <b:if cond='data:view.description'>
+    <meta expr:content='data:view.description.escaped' property='og:description'/>
+  </b:if>
+  <b:if cond='data:view.featuredImage'>
+    <meta expr:content='resizeImage(data:view.featuredImage, 1200, "1200:630")' property='og:image'/>
+    <meta content='summary_large_image' name='twitter:card'/>
+  </b:if>
+
+  <meta content='#0f766e' name='theme-color'/>
+
+  <!-- خط عربي من جوجل -->
+  <link href='https://fonts.googleapis.com' rel='preconnect'/>
+  <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
+  <link href='https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&amp;display=swap' rel='stylesheet'/>
+
+  <!--
+    ضع هنا كود AdSense (الإعلانات التلقائية) بعد الموافقة على حسابك، مثل:
+    <script async='async' src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX' crossorigin='anonymous'></script>
+  -->
+
+<b:skin version='1.0.0'><![CDATA[
+/* ========== المتغيرات ========== */
+:root{
+  --main:#0f766e;      /* اللون الأساسي — غيّره براحتك */
+  --main-dark:#115e59;
+  --accent:#f59e0b;
+  --bg:#f6f7f9;
+  --card:#ffffff;
+  --text:#1f2937;
+  --muted:#6b7280;
+  --border:#e5e7eb;
+  --radius:14px;
+  --shadow:0 2px 12px rgba(0,0,0,.06);
+  --width:1140px;
+}
+body.dark{
+  --bg:#0f172a; --card:#1e293b; --text:#e5e7eb; --muted:#94a3b8; --border:#334155;
+  --shadow:0 2px 12px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Cairo',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.9;font-size:17px}
+a{color:var(--main);text-decoration:none}
+a:hover{color:var(--main-dark)}
+img{max-width:100%;height:auto}
+.container{max-width:var(--width);margin:0 auto;padding:0 16px}
+
+/* ========== الهيدر ========== */
+.site-header{background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;box-shadow:var(--shadow)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;max-width:var(--width);margin:0 auto;flex-wrap:wrap}
+.site-title{margin:0;font-size:1.6rem;font-weight:800;line-height:1.3}
+.site-title a{color:var(--text)}
+.site-title a span{color:var(--main)}
+.site-desc{margin:0;color:var(--muted);font-size:.85rem}
+.header-tools{display:flex;align-items:center;gap:8px}
+.search-form{display:flex;background:var(--bg);border:1px solid var(--border);border-radius:999px;overflow:hidden}
+.search-form input{border:0;background:transparent;padding:8px 14px;font-family:inherit;color:var(--text);width:180px;outline:none}
+.search-form button,.icon-btn{border:0;background:var(--main);color:#fff;padding:8px 14px;cursor:pointer;font-family:inherit}
+.icon-btn{border-radius:999px;background:var(--bg);color:var(--text);border:1px solid var(--border)}
+.menu-toggle{display:none}
+.main-nav{background:var(--main)}
+.main-nav ul{list-style:none;margin:0 auto;padding:0 16px;display:flex;flex-wrap:wrap;max-width:var(--width)}
+.main-nav a{display:block;color:#fff;padding:10px 14px;font-weight:700;font-size:.95rem}
+.main-nav a:hover,.main-nav li.selected a{background:rgba(255,255,255,.15)}
+.main-nav .widget-title{display:none}
+
+/* ========== التخطيط ========== */
+.layout{display:grid;grid-template-columns:1fr 320px;gap:24px;max-width:var(--width);margin:24px auto;padding:0 16px}
+.ad-slot{max-width:var(--width);margin:16px auto;padding:0 16px;text-align:center}
+.ad-slot:empty{display:none}
+
+/* ========== بطاقات المقالات ========== */
+.page-heading{font-size:1.3rem;margin:0 0 16px;padding-right:12px;border-right:4px solid var(--main)}
+.post-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.card-thumb{display:block;aspect-ratio:16/9;background:linear-gradient(135deg,var(--main),var(--main-dark));overflow:hidden}
+.card-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.no-thumb{display:flex;align-items:center;justify-content:center;height:100%;color:#fff;font-weight:800;font-size:1.2rem;padding:12px;text-align:center}
+.card-body{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card-label{font-size:.75rem;background:var(--main);color:#fff;padding:2px 10px;border-radius:999px;align-self:flex-start}
+.card-title{font-size:1.1rem;margin:0;line-height:1.6}
+.card-title a{color:var(--text)}
+.card-title a:hover{color:var(--main)}
+.card-snippet{color:var(--muted);font-size:.9rem;margin:0}
+.meta{color:var(--muted);font-size:.8rem}
+
+/* ========== صفحة المقال ========== */
+.post{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px}
+.breadcrumb{font-size:.85rem;color:var(--muted);margin-bottom:8px}
+.post-title{font-size:1.9rem;line-height:1.5;margin:0 0 8px}
+.post-meta{display:flex;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:.85rem;border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:20px}
+.post-body{font-size:1.05rem;overflow-wrap:break-word}
+.post-body h2{font-size:1.45rem;margin:32px 0 12px;padding-right:12px;border-right:4px solid var(--main)}
+.post-body h3{font-size:1.2rem;margin:24px 0 10px}
+.post-body img{border-radius:10px}
+.post-body blockquote{margin:20px 0;padding:14px 18px;background:var(--bg);border-right:4px solid var(--accent);border-radius:8px}
+.post-body table{width:100%;border-collapse:collapse;margin:16px 0;display:block;overflow-x:auto}
+.post-body th,.post-body td{border:1px solid var(--border);padding:8px 12px}
+.post-body th{background:var(--main);color:#fff}
+.post-body pre{background:#0f172a;color:#e5e7eb;padding:14px;border-radius:8px;overflow:auto;direction:ltr;text-align:left}
+.post-body .note{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:12px 16px;border-radius:10px}
+body.dark .post-body .note{background:#064e3b;color:#d1fae5;border-color:#065f46}
+.post-labels{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px}
+.post-labels a{background:var(--bg);border:1px solid var(--border);padding:4px 12px;border-radius:999px;font-size:.85rem}
+.share{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.share a{color:#fff;padding:6px 14px;border-radius:8px;font-size:.85rem;font-weight:700}
+.share .wa{background:#25d366}.share .fb{background:#1877f2}.share .tw{background:#111}.share .tg{background:#229ed9}
+.related{margin-top:28px}
+.related h3{font-size:1.15rem;margin:0 0 12px}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.related-grid a{display:block;background:var(--bg);border-radius:10px;overflow:hidden;color:var(--text);font-size:.9rem;font-weight:700}
+.related-grid img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.related-grid span{display:block;padding:8px 10px;line-height:1.5}
+.comments-box{margin-top:28px;border-top:1px solid var(--border);padding-top:16px}
+.comment{background:var(--bg);border-radius:10px;padding:10px 14px;margin-bottom:10px}
+.comment-author{font-weight:700}
+.btn{display:inline-block;background:var(--main);color:#fff;padding:8px 18px;border-radius:10px;font-weight:700}
+.btn:hover{background:var(--main-dark);color:#fff}
+
+/* ========== التنقل بين الصفحات ========== */
+.pager{display:flex;justify-content:space-between;margin-top:24px;gap:10px}
+
+/* ========== الشريط الجانبي ========== */
+.sidebar .widget{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:20px}
+.widget-title{font-size:1.05rem;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--main)}
+.label-list,.popular-list{list-style:none;margin:0;padding:0}
+.label-list li{display:inline-block;margin:0 0 8px 6px}
+.label-list a{display:inline-block;background:var(--bg);border:1px solid var(--border);padding:3px 12px;border-radius:999px;font-size:.85rem;color:var(--text)}
+.label-list a:hover{background:var(--main);color:#fff}
+.popular-list li{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.popular-list img{width:72px;height:54px;object-fit:cover;border-radius:8px;flex-shrink:0}
+.popular-list a{color:var(--text);font-size:.9rem;font-weight:700;line-height:1.5}
+
+/* ========== الفوتر ========== */
+.site-footer{background:#111827;color:#d1d5db;margin-top:40px;padding:28px 16px;text-align:center;font-size:.9rem}
+.site-footer a{color:#fff;margin:0 8px}
+.footer-links{margin-bottom:10px}
+
+/* ========== موبايل ========== */
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .related-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .post-grid{grid-template-columns:1fr}
+  .post{padding:18px}
+  .post-title{font-size:1.5rem}
+  .search-form input{width:120px}
+  .menu-toggle{display:inline-block}
+  .main-nav ul{display:none;flex-direction:column}
+  .main-nav.open ul{display:flex}
+}
+]]></b:skin>
+</head>
+
+<body expr:class='data:view.isSingleItem ? "item-view" : "list-view"'>
+
+<!-- ========== الهيدر ========== -->
+<header class='site-header'>
+  <div class='header-inner'>
+    <b:section class='header' id='header' maxwidgets='1' showaddelement='no'>
+      <b:widget id='Header1' locked='true' title='Header' type='Header' version='2' visible='true'>
+        <b:includable id='main'>
+          <b:if cond='data:view.isHomepage'>
+            <h1 class='site-title'><a expr:href='data:blog.homepageUrl'><data:title/></a></h1>
+          <b:else/>
+            <p class='site-title'><a expr:href='data:blog.homepageUrl'><data:title/></a></p>
+          </b:if>
+          <b:if cond='data:description'>
+            <p class='site-desc'><data:description/></p>
+          </b:if>
+        </b:includable>
+      </b:widget>
+    </b:section>
+
+    <div class='header-tools'>
+      <form action='/search' class='search-form' method='get' role='search'>
+        <input aria-label='بحث' name='q' placeholder='ابحث في المدونة...' type='search'/>
+        <button aria-label='بحث' type='submit'>🔍</button>
+      </form>
+      <button aria-label='الوضع الليلي' class='icon-btn' id='dark-toggle' type='button'>🌙</button>
+      <button aria-label='القائمة' class='icon-btn menu-toggle' id='menu-toggle' type='button'>☰</button>
+    </div>
+  </div>
+
+  <!-- القائمة: تُدار من "التخطيط" > "الصفحات" -->
+  <nav class='main-nav' id='main-nav'>
+    <b:section class='nav' id='nav' maxwidgets='1' showaddelement='yes'>
+      <b:widget id='PageList1' locked='false' title='القائمة' type='PageList' version='2' visible='true'>
+        <b:includable id='main'>
+          <ul>
+            <b:loop values='data:links' var='link'>
+              <li expr:class='data:link.isCurrentPage ? "selected" : ""'>
+                <a expr:href='data:link.href'><data:link.title/></a>
+              </li>
+            </b:loop>
+          </ul>
+        </b:includable>
+      </b:widget>
+    </b:section>
+  </nav>
+</header>
+
+<!-- مساحة إعلان أعلى الصفحة: أضف أداة AdSense من "التخطيط" -->
+<b:section class='ad-slot' id='ad-top' maxwidgets='1' showaddelement='yes'/>
+
+<!-- ========== المحتوى ========== -->
+<div class='layout'>
+  <main id='main-content'>
+    <b:section class='main' id='main' maxwidgets='1' showaddelement='no'>
+      <b:widget id='Blog1' locked='true' title='المقالات' type='Blog' version='2' visible='true'>
+        <b:includable id='main'>
+
+          <!-- ===== الصفحة الرئيسية / التصنيفات / البحث ===== -->
+          <b:if cond='data:view.isMultipleItems'>
+
+            <b:if cond='data:view.isLabelSearch'>
+              <h1 class='page-heading'>تصنيف: <data:view.search.label/></h1>
+            <b:elseif cond='data:view.isSearch'/>
+              <h1 class='page-heading'>نتائج البحث</h1>
+            <b:elseif cond='data:view.isArchive'/>
+              <h1 class='page-heading'>الأرشيف</h1>
+            <b:else/>
+              <h2 class='page-heading'>أحدث المقالات</h2>
+            </b:if>
+
+            <b:if cond='data:posts.empty'>
+              <p>لا توجد مقالات هنا بعد.</p>
+            </b:if>
+
+            <div class='post-grid'>
+              <b:loop values='data:posts' var='post'>
+                <article class='card'>
+                  <a class='card-thumb' expr:href='data:post.url' expr:aria-label='data:post.title'>
+                    <b:if cond='data:post.featuredImage'>
+                      <img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 480, "16:9")' height='270' loading='lazy' width='480'/>
+                    <b:else/>
+                      <span class='no-thumb'><data:post.title/></span>
+                    </b:if>
+                  </a>
+                  <div class='card-body'>
+                    <b:loop index='i' values='data:post.labels' var='label'>
+                      <b:if cond='data:i == 0'>
+                        <a class='card-label' expr:href='data:label.url'><data:label.name/></a>
+                      </b:if>
+                    </b:loop>
+                    <h2 class='card-title'><a expr:href='data:post.url'><data:post.title/></a></h2>
+                    <p class='card-snippet'><data:post.snippets.short/></p>
+                    <span class='meta'>📅 <data:post.date/></span>
+                  </div>
+                </article>
+              </b:loop>
+            </div>
+
+            <!-- التنقل بين الصفحات -->
+            <div class='pager'>
+              <b:if cond='data:newerPageUrl'>
+                <a class='btn' expr:href='data:newerPageUrl'>→ الأحدث</a>
+              <b:else/><span/>
+              </b:if>
+              <b:if cond='data:olderPageUrl'>
+                <a class='btn' expr:href='data:olderPageUrl'>الأقدم ←</a>
+              </b:if>
+            </div>
+
+          <!-- ===== صفحة مقال واحد أو صفحة ثابتة ===== -->
+          <b:else/>
+            <b:loop values='data:posts' var='post'>
+              <article class='post' itemscope='itemscope' itemtype='https://schema.org/BlogPosting'>
+
+                <b:if cond='!data:view.isPage'>
+                  <nav class='breadcrumb'>
+                    <a expr:href='data:blog.homepageUrl'>الرئيسية</a>
+                    <b:loop index='i' values='data:post.labels' var='label'>
+                      <b:if cond='data:i == 0'> › <a expr:href='data:label.url'><data:label.name/></a></b:if>
+                    </b:loop>
+                  </nav>
+                </b:if>
+
+                <h1 class='post-title' itemprop='headline'><data:post.title/></h1>
+
+                <b:if cond='!data:view.isPage'>
+                  <div class='post-meta'>
+                    <span>✍️ <span itemprop='author'><data:post.author.name/></span></span>
+                    <span>📅 <time expr:datetime='data:post.date.iso8601' itemprop='datePublished'><data:post.date/></time></span>
+                    <b:if cond='data:post.numberOfComments &gt; 0'>
+                      <span>💬 <data:post.numberOfComments/> تعليق</span>
+                    </b:if>
+                  </div>
+                </b:if>
+
+                <div class='post-body' itemprop='articleBody'>
+                  <data:post.body/>
+                </div>
+
+                <b:if cond='!data:view.isPage'>
+                  <!-- التصنيفات -->
+                  <b:if cond='data:post.labels'>
+                    <div class='post-labels'>
+                      <b:loop values='data:post.labels' var='label'>
+                        <a expr:href='data:label.url' rel='tag'># <data:label.name/></a>
+                      </b:loop>
+                    </div>
+                  </b:if>
+
+                  <!-- أزرار المشاركة -->
+                  <div class='share'>
+                    <strong>شارك المقال:</strong>
+                    <a class='wa' expr:href='"https://api.whatsapp.com/send?text=" + data:post.url.canonical' rel='nofollow noopener' target='_blank'>واتساب</a>
+                    <a class='fb' expr:href='"https://www.facebook.com/sharer/sharer.php?u=" + data:post.url.canonical' rel='nofollow noopener' target='_blank'>فيسبوك</a>
+                    <a class='tw' expr:href='"https://x.com/intent/post?url=" + data:post.url.canonical' rel='nofollow noopener' target='_blank'>X</a>
+                    <a class='tg' expr:href='"https://t.me/share/url?url=" + data:post.url.canonical' rel='nofollow noopener' target='_blank'>تيليجرام</a>
+                  </div>
+
+                  <!-- مقالات ذات صلة (تزيد عدد الصفحات المشاهدة = أرباح أكثر) -->
+                  <b:loop index='i' values='data:post.labels' var='label'>
+                    <b:if cond='data:i == 0'>
+                      <div class='related' expr:data-label='data:label.name' expr:data-current='data:post.url.canonical' id='related-posts'/>
+                    </b:if>
+                  </b:loop>
+
+                  <!-- التعليقات -->
+                  <b:if cond='data:post.allowComments'>
+                    <div class='comments-box' id='comments'>
+                      <h3>التعليقات (<data:post.numberOfComments/>)</h3>
+                      <b:loop values='data:post.comments' var='comment'>
+                        <div class='comment'>
+                          <div class='comment-author'><data:comment.author/></div>
+                          <div class='meta'><data:comment.timestamp/></div>
+                          <div><data:comment.body/></div>
+                        </div>
+                      </b:loop>
+                      <a class='btn' expr:href='data:post.addCommentUrl' rel='nofollow'>✍️ أضف تعليقك</a>
+                    </div>
+                  </b:if>
+                </b:if>
+              </article>
+            </b:loop>
+          </b:if>
+        </b:includable>
+      </b:widget>
+    </b:section>
+  </main>
+
+  <!-- ========== الشريط الجانبي ========== -->
+  <aside class='sidebar'>
+    <b:section class='sidebar-widgets' id='sidebar' showaddelement='yes'>
+      <b:widget id='PopularPosts1' locked='false' title='الأكثر قراءة' type='PopularPosts' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='numItemsToShow'>5</b:widget-setting>
+          <b:widget-setting name='showThumbnails'>true</b:widget-setting>
+          <b:widget-setting name='showSnippets'>false</b:widget-setting>
+          <b:widget-setting name='timeRange'>ALL_TIME</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <b:if cond='data:title'><h3 class='widget-title'><data:title/></h3></b:if>
+          <ul class='popular-list'>
+            <b:loop values='data:posts' var='post'>
+              <li>
+                <b:if cond='data:post.featuredImage'>
+                  <a expr:href='data:post.href'><img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 144, "4:3")' loading='lazy'/></a>
+                </b:if>
+                <a expr:href='data:post.href'><data:post.title/></a>
+              </li>
+            </b:loop>
+          </ul>
+        </b:includable>
+      </b:widget>
+
+      <b:widget id='Label1' locked='false' title='التصنيفات' type='Label' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='sorting'>FREQUENCY</b:widget-setting>
+          <b:widget-setting name='display'>LIST</b:widget-setting>
+          <b:widget-setting name='selectedLabelsList'/>
+          <b:widget-setting name='showType'>ALL</b:widget-setting>
+          <b:widget-setting name='showFreqNumbers'>true</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <b:if cond='data:title'><h3 class='widget-title'><data:title/></h3></b:if>
+          <ul class='label-list'>
+            <b:loop values='data:labels' var='label'>
+              <li><a expr:href='data:label.url'><data:label.name/> (<data:label.count/>)</a></li>
+            </b:loop>
+          </ul>
+        </b:includable>
+      </b:widget>
+    </b:section>
+  </aside>
+</div>
+
+<!-- مساحة إعلان أسفل الصفحة -->
+<b:section class='ad-slot' id='ad-bottom' maxwidgets='1' showaddelement='yes'/>
+
+<!-- ========== الفوتر ========== -->
+<footer class='site-footer'>
+  <div class='footer-links'>
+    <a expr:href='data:blog.homepageUrl + "p/about-us.html"'>من نحن</a>
+    <a expr:href='data:blog.homepageUrl + "p/contact-us.html"'>اتصل بنا</a>
+    <a expr:href='data:blog.homepageUrl + "p/privacy-policy.html"'>سياسة الخصوصية</a>
+    <a expr:href='data:blog.homepageUrl + "p/terms.html"'>شروط الاستخدام</a>
+    <a expr:href='data:blog.homepageUrl + "p/disclaimer.html"'>إخلاء المسؤولية</a>
+  </div>
+  <div>© <span id='year'>2026</span> <a expr:href='data:blog.homepageUrl'><data:blog.title/></a> — جميع الحقوق محفوظة</div>
+</footer>
+
+<script>//<![CDATA[
+(function(){
+  // السنة الحالية في الفوتر
+  var y=document.getElementById('year'); if(y) y.textContent=new Date().getFullYear();
+
+  // الوضع الليلي
+  var body=document.body, dt=document.getElementById('dark-toggle');
+  try{ if(localStorage.getItem('dark')==='1') body.classList.add('dark'); }catch(e){}
+  if(dt) dt.addEventListener('click',function(){
+    body.classList.toggle('dark');
+    try{ localStorage.setItem('dark', body.classList.contains('dark')?'1':'0'); }catch(e){}
+  });
+
+  // قائمة الموبايل
+  var mt=document.getElementById('menu-toggle'), nav=document.getElementById('main-nav');
+  if(mt&&nav) mt.addEventListener('click',function(){ nav.classList.toggle('open'); });
+
+  // فتح الروابط الخارجية في تبويب جديد
+  var host=location.hostname;
+  document.querySelectorAll('.post-body a[href^="http"]').forEach(function(a){
+    if(a.hostname!==host){ a.target='_blank'; a.rel='noopener'; }
+  });
+
+  // مقالات ذات صلة من نفس التصنيف
+  var box=document.getElementById('related-posts');
+  if(box){
+    var label=box.getAttribute('data-label'), current=box.getAttribute('data-current');
+    var cb='relatedCb'+Date.now();
+    window[cb]=function(data){
+      var entries=(data.feed&&data.feed.entry)||[], html='', n=0;
+      for(var i=0;i<entries.length&&n<3;i++){
+        var e=entries[i], url='';
+        for(var j=0;j<e.link.length;j++){ if(e.link[j].rel==='alternate'){ url=e.link[j].href; break; } }
+        if(!url||url.split('?')[0]===current.split('?')[0]) continue;
+        var img=e.media$thumbnail?e.media$thumbnail.url.replace(/\/s72(-c)?\//,'/w400-h225-c/').replace(/=s72(-c)?$/,'=w400-h225-c'):'';
+        var t=e.title.$t.replace(/</g,'&lt;');
+        html+='<a href="'+url+'">'+(img?'<img loading="lazy" src="'+img+'" alt="'+t.replace(/"/g,'&quot;')+'"/>':'')+'<span>'+t+'</span></a>';
+        n++;
+      }
+      if(html) box.innerHTML='<h3>📌 اقرأ أيضاً</h3><div class="related-grid">'+html+'</div>';
+    };
+    var s=document.createElement('script');
+    s.src='/feeds/posts/summary/-/'+encodeURIComponent(label)+'?alt=json-in-script&max-results=6&callback='+cb;
+    document.body.appendChild(s);
+  }
+})();
+//]]></script>
+</body>
+</html>
